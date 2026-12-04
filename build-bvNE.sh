@@ -5,5 +5,5 @@ export CCACHE_MAXSIZE=50G
 . build/envsetup.sh
 ccache -M 50G -F 0
 ./treble_app/build.sh
-breakfast lineage_arm64_bvNE-bp4a-userdebug
+breakfast lineage_arm64_bvNE-cp2a-userdebug
 make systemimage -j$(nproc --all)
