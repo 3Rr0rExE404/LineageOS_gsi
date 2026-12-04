@@ -1,108 +1,88 @@
-English | [Русский](README-RU.md)
-### To get started with building the unofficial LineageOS 23.2 GSI together with the patches,
-You'll need to get familiar with [Git and Repo](https://source.android.com/source/using-repo.html) as well as [How to build a GSI](https://github.com/phhusson/treble_experimentations/wiki/How-to-build-a-GSI%3F).
+English | [Polski](README-PL.md)
+### To get started with building the unofficial LineageOS 24.0 GSI together with the patches,
+You'll need to have an IQ score greater than sqrt(2). If you lack common sense, just drop it.
 
-### Create the directories
+### 1. Create the directories
 
-As a first step, you'll have to create and enter a folder with the appropriate name
+As a first step, you'll have to clone this repository and enter it.
 To do that, run these commands:
 
 ```bash
-mkdir LineageOS
-cd LineageOS
+git clone https://github.com/3Rr0rExE404/LineageOS_gsi.git
+cd LineageOS_gsi
 ```
 
-### To initialize your local repository, run this command:
+### 2. To make scripts executable, run this command:
 
 ```bash
-repo init -u https://github.com/LineageOS/android.git -b lineage-23.2 --git-lfs
+chmod +x *.sh
 ```
 
-### Clone the Manifest to add necessary dependencies for gsi:
+### 3. Clone the LineageOS base and my manifest:
  
-    git clone https://github.com/MisterZtr/treble_manifest.git .repo/local_manifests -b lineage-23.2
-  
-### Afterwards, sync the source by running this command:
+```bash
+./init.sh
+```
+
+### 4. Afterwards, sync the source by running script:
 
 ```bash
-repo sync --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune -j4
+./sync.sh
 ```
 
-### Next, apply patches:
+### 5. Next, apply patches:
 
-
+```bash
+./patch.sh
 ```
-bash LineageOS_gsi/patches/apply-patches.sh .
-```
 
-### Building treble_app
+### *. Building treble_app
 
 treble_app is now used from your compiled version.  
-First, make sure that Java 17 is set as your default. How to do this on [Arch Linux](https://wiki.archlinux.org/title/Java#List_compatible_Java_environments_installed)  
-The compilation itself,
+It's not necessary to mess with Java versions. Having several versions installed at the same time does not cause any conflicts.
 
-### Use ccache to speed up Android rebuilds
 
-You can add these lines to the ~/.bashrc or ~/.zshrc file to avoid typing them again:
+### 6. Build the desired variant
 
+VANILLA with erofs:
+
+```bash
+./build-bvNE.sh
 ```
-export USE_CCACHE=1
-export CCACHE_COMPRESS=1
-export CCACHE_MAXSIZE=50G # 50 GB
-``` 
-
-### Building Android 
-
-VANILLA version with erofs:
-
- ```
-. build/envsetup.sh
-ccache -M 50G -F 0
-breakfast lineage_arm64_bvNE-bp4a-userdebug
-make systemimage -j$(nproc --all)
- ```
  
-VANILLA version with ext4:
+VANILLA with ext4:
 
- ```
-. build/envsetup.sh
-ccache -M 50G -F 0
-breakfast lineage_arm64_bvN4-bp4a-userdebug
-make systemimage -j$(nproc --all)
- ```
+```bash
+./build-bvN4.sh
+```
  
-GAPPS version with erofs:
+GAPPS with erofs:
 
- ```
-. build/envsetup.sh
-ccache -M 50G -F 0
-breakfast lineage_arm64_bgNE-bp4a-userdebug
-make systemimage -j$(nproc --all)
- ```
+```bash
+./build-bgNE.sh
+```
  
-GAPPS version with ext4:
+GAPPS with ext4:
 
- ```
-. build/envsetup.sh
-ccache -M 50G -F 0
-breakfast lineage_arm64_bgN4-bp4a-userdebug
-make systemimage -j$(nproc --all)
- ```
- 
-### Compress
+```bash
+./build-bgN4.sh
+```
 
-After compilation,
-If you want to compress the build, i recommend use [7-zip](https://aur.archlinux.org/packages/7-zip), for a fast and safe way
-In rom folder,
+### 7. Find built image
 
-   ```
-cd out/target/product/tdgsi_arm64_ab
-7z a system.img.xz "system.img"
-   ```
+After compilation, your image is ready in the target directory. Just enter it and flash system.img on your device.
 
-### Troubleshoot
- 
-If you face any conflicts while applying patches, apply the patch manually
+```bash
+cd out/target/product/generic_arm64/
+```
+
+### *. Cleanup before update
+
+If you want to update repository and repeat whole process without deleting everything just use reset script and continue from step 4:
+
+```bash
+./reset.sh
+```
 
 ### Credits
 These people have helped this project in some way or another, so they should be the ones who receive all the credit:
@@ -118,3 +98,4 @@ These people have helped this project in some way or another, so they should be 
 - [mytja](https://github.com/mytja)
 - [cawilliamson](https://github.com/cawilliamson)
 - [Doze-off](https://github.com/Doze-off)
+- [MisterZtr](https://github.com/MisterZtr)
