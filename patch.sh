@@ -1,1 +1,1 @@
-bash LineageOS_gsi/patches/apply-patches.sh .
+bash patches/apply-patches.sh .
