@@ -7,5 +7,5 @@ export SOONG_BUILD_GOMEMLIMIT=40GiB
 . build/envsetup.sh
 ccache -M 50G -F 0
 ./treble_app/build.sh
-breakfast lineage_arm64_bvNE-bp4a-userdebug
+breakfast lineage_arm64_bvNE-cp2a-userdebug
 make systemimage -j$(nproc --all)
