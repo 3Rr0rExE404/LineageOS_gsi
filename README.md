@@ -1,5 +1,9 @@
 English | [Polski](README-PL.md)
-### To get started with building the unofficial LineageOS 24.0 GSI together with the patches,
+
+### Source: OK, Build & testing is progress ...
+Please wait, all variants will be available soon.
+
+### To get started with building the unofficial LineageOS 24.0 GSI together with the patches:
 You'll need to have an IQ score greater than sqrt(2). If you lack common sense, just drop it.
 
 ### 1. Create the directories
