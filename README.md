@@ -1,10 +1,45 @@
-English | [Polski](README-PL.md)
+# LineageOS 24.0 GSI by 3Rr0rExE404
 
-### Source: OK, Build & testing is progress ...
-Please wait, all variants will be available soon.
+<img width="2000" height="1000" alt="LineageOS-24 0-GSI-banner" src="https://github.com/user-attachments/assets/cc2af1d5-2ff8-4aa5-9aa0-ef3cea8058af" />
 
-### To get started with building the unofficial LineageOS 24.0 GSI together with the patches:
-You'll need to have an IQ score greater than sqrt(2). If you lack common sense, just drop it.
+Unofficial Android 17 Generic System Image. Focused on POCO X PRO series devices (xiaomi/mtk).
+
+## Build information
+
+- LineageOS: 24.0
+- Android: 17
+- Architecture: ARM64
+- System-as-Root | A/B-style GSI
+- Variants: bvN4, bvNE, bgN4, bgNE
+- Build manifest: [here](https://github.com/3Rr0rExE404/treble_manifest/blob/lineage-24.0/manifest.xml)
+- Used patches: [here](https://github.com/3Rr0rExE404/treble_patches)
+- ~~Built on Arch Linux with a ton of malware from the AUR~~
+- Built on Debian 13 (trixie)
+
+## Device compatibility
+
+ARM64 devices supporting Project Treble with a System-as-Root partition layout.
+
+**Compatibility and hardware functionality may vary by device and vendor firmware.**
+
+The builds were tested on rodin, xaga and beyond2lte.
+
+## Patch priority (from the most important)
+
+- POCO X7 PRO (rodin) at first, as it is my primary device
+- POCO X8 PRO (klee)
+- other POCO / Xiaomi devices with MediaTek
+- devices with GKI2 kernel (5.10 and higher)
+- devices with GKI1 or legacy kernel (5.4 and lower)
+
+## Build instructions
+
+### 0. Requirements
+- any Linux distro
+- ~300 GB of free disk space
+- some RAM (I recommend 64GB with zram)
+- modern CPU
+- IQ score > sqrt(2)
 
 ### 1. Create the directories
 
@@ -16,7 +51,7 @@ git clone https://github.com/3Rr0rExE404/LineageOS_gsi.git
 cd LineageOS_gsi
 ```
 
-### 2. To make scripts executable, run this command:
+### 2. Now make all scripts executable, run this command:
 
 ```bash
 chmod +x *.sh
@@ -42,13 +77,17 @@ chmod +x *.sh
 
 ### *. Building treble_app
 
-treble_app is now used from your compiled version.  
-It's not necessary to mess with Java versions. Having several versions installed at the same time does not cause any conflicts.
+The treble app is now used from your compiled version.
 
+It's not necessary to mess with Java versions. The script is prepared for use with the included JDK 21.
 
-### 6. Build the desired variant
+### 6. Adjust memory limit in the scripts
 
-VANILLA with erofs:
+Every build script has included ccache and RAM limits. You should adjust them to suit your PC.
+
+### 7. Build your desired variant
+
+VANILLA with EROFS:
 
 ```bash
 ./build-bvNE.sh
@@ -60,7 +99,7 @@ VANILLA with ext4:
 ./build-bvN4.sh
 ```
  
-GAPPS with erofs:
+GAPPS with EROFS:
 
 ```bash
 ./build-bgNE.sh
@@ -72,7 +111,7 @@ GAPPS with ext4:
 ./build-bgN4.sh
 ```
 
-### 7. Find built image
+### 8. Find built image
 
 After compilation, your image is ready in the target directory. Just enter it and flash system.img on your device.
 
@@ -82,24 +121,30 @@ cd out/target/product/generic_arm64/
 
 ### *. Cleanup before update
 
-If you want to update repository and repeat whole process without deleting everything just use reset script and continue from step 4:
+If you want to update this repository and repeat the whole process without deleting everything just use the reset script and continue from step 4:
 
 ```bash
 ./reset.sh
 ```
 
 ### Credits
-These people have helped this project in some way or another, so they should be the ones who receive all the credit:
+These people and projects have helped this project in some way or another, so they should be the ones who receive all the credit:
 - [LineageOS Team](https://github.com/LineageOS)
+- [TrebleDroid](https://github.com/TrebleDroid)
+- [MindTheGapps](https://github.com/MindTheGapps)
+- [microG](https://github.com/microg)
 - [Phhusson](https://github.com/phhusson)
 - [AndyYan](https://github.com/AndyCGYan)
 - [Ponces](https://github.com/ponces)
 - [Peter Cai](https://github.com/PeterCxy)
-- [Iceows](https://github.com/Iceows)
 - [ChonDoit](https://github.com/ChonDoit)
 - [Nazim N ](https://github.com/naz664)
-- [Ahnet](https://github.com/ahnet-69)
 - [mytja](https://github.com/mytja)
 - [cawilliamson](https://github.com/cawilliamson)
+- [Langsdorff](https://github.com/clangsdorff)
 - [Doze-off](https://github.com/Doze-off)
 - [MisterZtr](https://github.com/MisterZtr)
+- [eyzner](https://github.com/eyzner)
+- …and everyone else who contributed along the way
+
+Missing from the list? Open an issue and I'll add you.
